@@ -1,7 +1,7 @@
 # AppLock TV
 
 PIN-locks the Android TV apps you choose. Everything is driven with the remote — four digit
-slots, `▲▼` to change a digit, `◀▶` to move, `OK` to confirm.
+slots, `▲▼` to change a digit, `◀▶` to move, `OK` to confirm. Entered digits are masked.
 
 ## How it works
 
@@ -16,6 +16,7 @@ slots, `▲▼` to change a digit, `◀▶` to move, `OK` to confirm.
 | Where the hashing runs | Always off the main thread (`PinWorker`), with the wheel showing "Checking…" and swallowing keys. Doing it in the key handler is what caused an "Input dispatching timed out" ANR during development. |
 | Brute force | After 4 wrong tries: 30 s, 60 s, 2 min, 5 min, then 15 min. During a cooldown even the correct PIN is refused, and refused attempts do not count as new failures. The deadline is tracked on both wall-clock and elapsed-realtime, so changing the TV clock cannot shorten it, and a reboot cannot stretch it. |
 | Re-locking | An unlocked app stays unlocked while in the foreground, then for a grace period (default 30 s) so bouncing to the home screen does not re-prompt. Screen off drops all unlocks. |
+| Shoulder surfing | Entered digits render as `●`. The one slot being dialled shows its digit for 800 ms and is then masked — a wheel is unusable if you cannot see what you are turning to, but nothing you already entered stays on screen. Digits typed on a numeric remote are never echoed at all. `FLAG_SECURE` on the lock activity blocks screenshots and screen recording. There is no public API for the Google TV system PIN pad: `com.android.tv.settings`' parental-control dialog is internal, and `KeyguardManager.createConfirmDeviceCredentialIntent()` authenticates the TV's screen lock rather than an app PIN — and Chromecast devices generally have no screen lock configured. |
 | Apps that cannot be locked | Only the default launcher. Not every `CATEGORY_HOME` responder — on Google TV `com.android.tv.settings` answers that intent too, and excluding all of them would silently make the "lock the TV's own Settings app" option a no-op. |
 
 ## Build
@@ -39,25 +40,42 @@ version from the tag, and publishes a GitHub release with the APK attached:
 git tag v1.0.0 && git push origin v1.0.0
 ```
 
-Signing is optional and comes entirely from repository secrets, so no keystore is ever committed.
-Without them the APK is built **unsigned** and the release notes say so. To publish signed builds,
-create a keystore and add four secrets:
+### Signing
 
-```bash
-keytool -genkeypair -v -keystore release.keystore -alias applocktv \
-  -keyalg RSA -keysize 4096 -validity 10000
-base64 -w0 release.keystore    # value for ANDROID_KEYSTORE_BASE64
-```
+Signing comes entirely from repository secrets, so no keystore is ever committed. Four secrets
+drive it; all are already configured on this repository:
 
 | Secret | Meaning |
 | --- | --- |
 | `ANDROID_KEYSTORE_BASE64` | base64 of the keystore file |
 | `ANDROID_KEYSTORE_PASSWORD` | keystore password |
-| `ANDROID_KEY_ALIAS` | key alias (`applocktv` above) |
+| `ANDROID_KEY_ALIAS` | key alias (`applock`) |
 | `ANDROID_KEY_PASSWORD` | key password |
 
-Keep the keystore file and its passwords backed up: losing them means future releases cannot
-upgrade an already-installed copy in place.
+The keystore is PKCS12, RSA 4096, valid 10 000 days, with certificate
+`CN=AppLock TV, OU=yourlogarithm, O=yourlogarithm, C=RO` and SHA-256 fingerprint:
+
+```
+83:F9:D8:C2:A2:41:1C:D0:3E:EC:30:EF:ED:DD:14:F9:57:79:84:F1:31:5B:BE:C9:B4:B7:C1:15:94:4D:02:5D
+```
+
+The file itself lives at `release.keystore` in the working tree with its passphrase in
+`release-signing.txt`; both are gitignored. **Back them up off this machine.** Losing them means
+no future build can upgrade an installed copy in place — Android refuses an update signed by a
+different key, so the only way out would be uninstall and reinstall, wiping the PIN and lock list.
+
+If the secrets are ever removed, the release workflow still succeeds but produces an **unsigned**
+APK and says so in the release notes.
+
+To reproduce a signed build locally:
+
+```bash
+export ANDROID_KEYSTORE_PATH="$PWD/release.keystore"
+export ANDROID_KEYSTORE_PASSWORD='<from release-signing.txt>'
+export ANDROID_KEY_PASSWORD="$ANDROID_KEYSTORE_PASSWORD"
+export ANDROID_KEY_ALIAS=applock
+./gradlew assembleRelease -PappVersionName=1.0.0 -PappVersionCode=1
+```
 
 ## Install on a TV
 
@@ -74,7 +92,7 @@ settings UI:
 
 ```bash
 adb shell settings put secure enabled_accessibility_services \
-  dev.vcretu.applocktv/dev.vcretu.applocktv.service.AppLockAccessibilityService
+  com.yourlogarithm.applock/com.yourlogarithm.applock.service.AppLockAccessibilityService
 adb shell settings put secure accessibility_enabled 1
 ```
 
@@ -92,7 +110,7 @@ There is deliberately no PIN reset on the TV itself. If the PIN is lost — or y
 TV's own Settings app and now cannot reach Accessibility — recover over adb:
 
 ```bash
-adb shell pm clear dev.vcretu.applocktv                          # wipe PIN and lock list
+adb shell pm clear com.yourlogarithm.applock                          # wipe PIN and lock list
 adb shell settings put secure enabled_accessibility_services ""  # stop the service
 ```
 
@@ -110,7 +128,8 @@ state machine.
 
 ## Verified on hardware
 
-Run end to end on a Chromecast HD (Google TV, API 34):
+Run end to end on a Chromecast HD (Google TV, API 34), under the app's previous package name and
+before digit masking was added — the blocking, grace and backoff paths are unchanged by either:
 
 - Accessibility overlay blocks a locked app — `blocking <pkg> with accessibility overlay`, no
   activity fallback needed on this firmware.

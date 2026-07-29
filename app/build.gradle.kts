@@ -13,11 +13,11 @@ val appVersionCode = (findProperty("appVersionCode") as String?)?.toIntOrNull() 
 val keystorePath: String? = System.getenv("ANDROID_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
 
 android {
-    namespace = "dev.vcretu.applocktv"
+    namespace = "com.yourlogarithm.applock"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "dev.vcretu.applocktv"
+        applicationId = "com.yourlogarithm.applock"
         minSdk = 26
         targetSdk = 35
         versionCode = appVersionCode

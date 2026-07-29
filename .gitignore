@@ -8,4 +8,8 @@ captures/
 .externalNativeBuild/
 .cxx/
 *.apk
+
+# Release signing material. Never commit these; they are mirrored into GitHub Actions secrets.
 *.keystore
+*.jks
+release-signing.txt

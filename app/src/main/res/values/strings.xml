@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AppLock TV</string>
+
+    <string name="accessibility_label">AppLock TV</string>
+    <string name="accessibility_summary">Blocks the apps you choose behind a PIN.</string>
+    <string name="accessibility_description">AppLock TV needs this to see which app opens, so it can ask for your PIN before letting it through, and to read remote button presses while the PIN screen is up.</string>
+
+    <!-- Lock screen -->
+    <string name="lock_title">%1$s is locked</string>
+    <string name="auth_title">Enter your PIN</string>
+    <string name="lock_subtitle">Enter your PIN to continue</string>
+    <!-- Bullets rather than runs of spaces, which XML resources collapse to one. -->
+    <string name="lock_hint">▲▼ change digit  •  ◀▶ move  •  OK confirm  •  BACK cancel</string>
+    <string name="lock_incomplete">Enter all 4 digits</string>
+    <string name="lock_checking">Checking…</string>
+    <string name="lock_cooldown">Too many wrong tries. Wait %1$s.</string>
+    <plurals name="lock_wrong_attempts_left">
+        <item quantity="one">Wrong PIN. %1$d try left.</item>
+        <item quantity="other">Wrong PIN. %1$d tries left.</item>
+    </plurals>
+
+    <!-- Onboarding -->
+    <string name="onboarding_title">AppLock TV</string>
+    <string name="onboarding_step_pin_title">1. Choose a PIN</string>
+    <string name="onboarding_step_pin_body">A 4-digit PIN, entered with the remote. Write it down — there is no recovery from the TV itself.</string>
+    <string name="onboarding_step_pin_action">Set PIN</string>
+    <string name="onboarding_step_pin_change">Change PIN</string>
+    <string name="onboarding_step_pin_done">PIN set</string>
+    <string name="onboarding_step_service_title">2. Turn on the AppLock TV service</string>
+    <string name="onboarding_step_service_body">Android needs your permission for AppLock TV to see which app is opening. Find AppLock TV under Accessibility and switch it on.</string>
+    <string name="onboarding_step_service_action">Open Accessibility settings</string>
+    <string name="onboarding_step_service_done">Service running</string>
+    <string name="onboarding_step_apps_title">3. Pick the apps to lock</string>
+    <string name="onboarding_step_apps_body">Choose which apps ask for the PIN.</string>
+    <string name="onboarding_step_apps_action">Choose apps</string>
+    <string name="onboarding_service_missing">Service is off — locked apps will open freely until you turn it on.</string>
+
+    <!-- PIN setup -->
+    <string name="pin_setup_enter">Choose a 4-digit PIN</string>
+    <string name="pin_setup_confirm">Enter it again</string>
+    <string name="pin_setup_mismatch">PINs did not match. Start again.</string>
+    <string name="pin_setup_current">Enter your current PIN</string>
+    <string name="pin_setup_saved">PIN saved</string>
+
+    <!-- Settings -->
+    <string name="settings_title">AppLock TV settings</string>
+    <string name="settings_section_apps">Locked apps</string>
+    <string name="settings_section_options">Options</string>
+    <string name="settings_grace">Re-lock after leaving an app</string>
+    <string name="settings_grace_immediate">Immediately</string>
+    <string name="settings_grace_seconds">%1$d seconds</string>
+    <string name="settings_grace_minutes">%1$d minutes</string>
+    <string name="settings_protect_settings">Lock the TV\'s own Settings app</string>
+    <string name="settings_protect_settings_body">Stops anyone turning AppLock TV off from Accessibility settings. If you forget your PIN you will need adb to recover.</string>
+    <string name="settings_change_pin">Change PIN</string>
+    <string name="settings_locked_count">%1$d of %2$d apps locked</string>
+    <string name="settings_no_apps">No launchable apps found.</string>
+    <string name="settings_confirm">Confirm</string>
+    <string name="settings_cancel">Cancel</string>
+</resources>

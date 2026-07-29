@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android TV home-screen banner. 320x180 is the aspect leanback launchers expect. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <path
+        android:fillColor="#FF14141C"
+        android:pathData="M0,0h320v180H0z" />
+
+    <!-- accent bar -->
+    <path
+        android:fillColor="#FF4C8DFF"
+        android:pathData="M0,168h320v12H0z" />
+
+    <!-- shackle -->
+    <path
+        android:pathData="M104,84 v-14 a24,24 0 0 1 48,0 v14"
+        android:strokeColor="#FF4C8DFF"
+        android:strokeLineCap="round"
+        android:strokeWidth="12" />
+
+    <!-- body -->
+    <path
+        android:fillColor="#FFF2F2F7"
+        android:pathData="M92,84 h72 a8,8 0 0 1 8,8 v44 a8,8 0 0 1 -8,8 h-72 a8,8 0 0 1 -8,-8 v-44 a8,8 0 0 1 8,-8 z" />
+
+    <!-- keyhole -->
+    <path
+        android:fillColor="#FF14141C"
+        android:pathData="M128,100 m-8,0 a8,8 0 1 0 16,0 a8,8 0 1 0 -16,0 z" />
+    <path
+        android:fillColor="#FF14141C"
+        android:pathData="M124,106 h8 v18 h-8 z" />
+
+    <!-- four PIN slots, echoing the wheel -->
+    <path
+        android:fillColor="#FF4C8DFF"
+        android:pathData="M196,96 h20 v36 h-20 z" />
+    <path
+        android:fillColor="#FF3A3A46"
+        android:pathData="M224,96 h20 v36 h-20 z" />
+    <path
+        android:fillColor="#FF3A3A46"
+        android:pathData="M252,96 h20 v36 h-20 z" />
+    <path
+        android:fillColor="#FF3A3A46"
+        android:pathData="M280,96 h20 v36 h-20 z" />
+</vector>
